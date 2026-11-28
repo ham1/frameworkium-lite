@@ -27,10 +27,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup JDK 25
+      - name: Check .mise.toml and .java-version agree
+        run: grep -qF "\"temurin-$(cat .java-version).0.LTS\"" .mise.toml
+
+      - name: Setup JDK
         uses: actions/setup-java@v6
         with:
-          java-version: '25'
+          java-version-file: .java-version
           distribution: 'temurin'
 
       - name: Cache Maven deps
@@ -111,6 +114,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version-file: .java-version
+          distribution: 'temurin'
+
       - name: Cache Maven deps
         uses: actions/cache@v6
         with:
@@ -120,7 +129,7 @@ jobs:
 
       - name: Run tests against Chrome grid
         run: |
-          mvn verify --batch-mode \
+          mvn verify --batch-mode --show-version \
             -Dskip.surefire.tests=true \
             -Dthreads=${THREAD_COUNT} \
             -Dbrowser=chrome \
@@ -169,6 +178,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version-file: .java-version
+          distribution: 'temurin'
+
       - name: Cache Maven deps
         uses: actions/cache@v6
         with:
@@ -178,7 +193,7 @@ jobs:
 
       - name: Run using yaml FirefoxGrid config
         run: |
-          mvn verify --batch-mode \
+          mvn verify --batch-mode --show-version \
             -Dskip.surefire.tests=true \
             -Dthreads=${THREAD_COUNT} \
             -Dit.test=EnglishCountiesTest \
