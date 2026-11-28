@@ -2,6 +2,7 @@ package com.frameworkium.integration.theinternet.pages;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.htmlelements.annotations.Timeout;
 import com.frameworkium.lite.htmlelements.element.Button;
 import com.frameworkium.lite.htmlelements.element.HtmlElement;
@@ -23,8 +24,7 @@ public class DynamicLoadingExamplePage extends BasePage<DynamicLoadingExamplePag
     private HtmlElement dynamicElement;
 
     public static DynamicLoadingExamplePage open() {
-        return new DynamicLoadingExamplePage()
-                .get("https://the-internet.herokuapp.com/dynamic_loading/2");
+        return new DynamicLoadingExamplePage().get(LocalSite.url("/dynamic_loading.html"));
     }
 
     public DynamicLoadingExamplePage clickStart() {

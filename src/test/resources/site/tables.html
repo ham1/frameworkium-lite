@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Data Tables</title>
+</head>
+<body>
+<table id="table1">
+  <thead>
+    <tr><th>Last Name</th><th>First Name</th><th>Web Site</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Smith</td><td>John</td><td>http://www.jsmith.com</td></tr>
+    <tr><td>Bach</td><td>Frank</td><td>http://www.frank.com</td></tr>
+    <tr><td>Doe</td><td>Jason</td><td>http://www.jdoe.com</td></tr>
+    <tr><td>Conway</td><td>Tim</td><td>http://www.timconway.com</td></tr>
+  </tbody>
+</table>
+<table id="table2">
+  <thead>
+    <tr><th>Last Name</th><th>First Name</th><th>Web Site</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Smith</td><td>John</td><td>http://www.jsmith.com</td></tr>
+    <tr><td>Bach</td><td>Frank</td><td>http://www.frank.com</td></tr>
+    <tr><td>Doe</td><td>Jason</td><td>http://www.jdoe.com</td></tr>
+    <tr><td>Conway</td><td>Tim</td><td>http://www.timconway.com</td></tr>
+  </tbody>
+</table>
+<script>
+  document.querySelectorAll('#table2 th').forEach((header, column) => {
+    header.addEventListener('click', () => {
+      const body = document.querySelector('#table2 tbody');
+      const text = row => row.cells[column].textContent;
+      body.append(...[...body.rows].sort((a, b) => text(a).localeCompare(text(b))));
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Drag and Drop</title>
+  <script src="/jquery.js"></script>
+</head>
+<body>
+<div id="column-a" draggable="true"><header>A</header></div>
+<div id="column-b" draggable="true"><header>B</header></div>
+<script>
+  let dragged;
+  for (const column of document.querySelectorAll('[draggable]')) {
+    column.addEventListener('dragstart', () => dragged = column);
+    column.addEventListener('drop', event => {
+      event.preventDefault();
+      const content = column.innerHTML;
+      column.innerHTML = dragged.innerHTML;
+      dragged.innerHTML = content;
+    });
+  }
+</script>
+</body>
+</html>

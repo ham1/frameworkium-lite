@@ -1,5 +1,6 @@
 package com.frameworkium.integration.wikipedia.pages;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.pages.BasePage;
 import com.frameworkium.lite.ui.pages.PageFactory;
@@ -40,8 +41,7 @@ public class EnglishCountiesUsingListsPage extends BasePage<EnglishCountiesUsing
 
     public static EnglishCountiesUsingListsPage open() {
         return PageFactory.newInstance(
-                EnglishCountiesUsingListsPage.class,
-                "https://en.wikipedia.org/wiki/List_of_ceremonial_counties_of_England");
+                EnglishCountiesUsingListsPage.class, LocalSite.url("/counties.html"));
     }
 
     public int populationOf(String countyName) {

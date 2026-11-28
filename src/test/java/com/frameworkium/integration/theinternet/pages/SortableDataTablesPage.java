@@ -1,5 +1,6 @@
 package com.frameworkium.integration.theinternet.pages;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.element.OptimisedStreamTable;
 import com.frameworkium.lite.ui.pages.BasePage;
@@ -23,8 +24,7 @@ public class SortableDataTablesPage extends BasePage<SortableDataTablesPage> {
     private OptimisedStreamTable table2;
 
     public static SortableDataTablesPage open() {
-        return PageFactory.newInstance(
-                SortableDataTablesPage.class, "https://the-internet.herokuapp.com/tables");
+        return PageFactory.newInstance(SortableDataTablesPage.class, LocalSite.url("/tables.html"));
     }
 
     public Stream<String> getTable1ColumnContents(String colHeader) {

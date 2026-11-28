@@ -1,5 +1,6 @@
 package com.frameworkium.integration.wikipedia.pages;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.element.OptimisedStreamTable;
 import com.frameworkium.lite.ui.pages.BasePage;
@@ -27,13 +28,11 @@ public class EnglishCountiesPage extends BasePage<EnglishCountiesPage> {
 
     @Visible
     @CacheLookup
-    @FindBy(css = "table.wikitable") // luckily there's only one
+    @FindBy(css = "table.wikitable")
     private OptimisedStreamTable listTable;
 
     public static EnglishCountiesPage open() {
-        return PageFactory.newInstance(
-                EnglishCountiesPage.class,
-                "https://en.wikipedia.org/wiki/List_of_ceremonial_counties_of_England");
+        return PageFactory.newInstance(EnglishCountiesPage.class, LocalSite.url("/counties.html"));
     }
 
     public int populationOf(String countyName) {
@@ -51,7 +50,6 @@ public class EnglishCountiesPage extends BasePage<EnglishCountiesPage> {
 
     public Stream<Integer> densities() {
         return listTable
-                // hard-coded index because headers are now row-span=2
                 .getColumn(5)
                 .map(WebElement::getText)
                 .map(density -> density.replaceAll("\\D+", ""))

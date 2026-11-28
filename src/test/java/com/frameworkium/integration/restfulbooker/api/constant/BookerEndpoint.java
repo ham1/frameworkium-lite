@@ -4,7 +4,6 @@ import com.frameworkium.lite.api.Endpoint;
 
 /** The various Endpoints of Restful Booker. */
 public enum BookerEndpoint implements Endpoint {
-    BASE_URI("https://restful-booker.herokuapp.com"),
     PING("/ping"),
     BOOKING("/booking"),
     BOOKING_ID("/booking/%d"),

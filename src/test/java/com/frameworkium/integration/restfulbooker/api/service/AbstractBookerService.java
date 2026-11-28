@@ -1,6 +1,6 @@
 package com.frameworkium.integration.restfulbooker.api.service;
 
-import com.frameworkium.integration.restfulbooker.api.constant.BookerEndpoint;
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.api.services.BaseService;
 
 import io.restassured.RestAssured;
@@ -21,8 +21,7 @@ public abstract class AbstractBookerService extends BaseService {
     @Override
     protected RequestSpecification getRequestSpec() {
         return RestAssured.given()
-                .baseUri(BookerEndpoint.BASE_URI.getUrl())
-                .relaxedHTTPSValidation() // trusts even invalid certs
+                .baseUri(LocalSite.url(""))
                 // .log().all() // uncomment to log each request
                 .contentType("application/json")
                 .accept("application/json");

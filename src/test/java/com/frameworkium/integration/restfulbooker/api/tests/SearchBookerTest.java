@@ -9,14 +9,12 @@ import com.frameworkium.integration.restfulbooker.api.service.booking.BookingSer
 import com.frameworkium.integration.restfulbooker.api.service.ping.PingService;
 import com.frameworkium.lite.api.tests.BaseAPITest;
 
-import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
-// app resets every 10m, so could happen in the middle of this test
-@Test(enabled = false) // currently down
+@Test
 public class SearchBookerTest extends BaseAPITest {
 
     @BeforeClass
@@ -41,8 +39,6 @@ public class SearchBookerTest extends BaseAPITest {
 
         List<BookingID> bookingIDs = service.search(SearchParamsMapper.datesOfBooking(booking));
 
-        // TODO: move to dedicated test
-        throw new SkipException("Known bug in service, dates not inclusive");
-        // assertThat(bookingIDs).contains(existingID);
+        assertThat(bookingIDs).contains(existingID);
     }
 }

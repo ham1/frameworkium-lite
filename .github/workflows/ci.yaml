@@ -126,7 +126,8 @@ jobs:
             -Dbrowser=chrome \
             -Dheadless \
             -DreuseBrowser \
-            -DgridURL=http://${HUB_HOST}:4444/
+            -DgridURL=http://${HUB_HOST}:4444/ \
+            -Dsite.host="$(hostname -i)"
 
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -181,7 +182,8 @@ jobs:
             -Dskip.surefire.tests=true \
             -Dthreads=${THREAD_COUNT} \
             -Dit.test=EnglishCountiesTest \
-            -Dconfig=FirefoxGrid.yaml
+            -Dconfig=FirefoxGrid.yaml \
+            -Dsite.host="$(hostname -i)"
 
       - name: Run tests against Firefox grid
         run: |
@@ -192,7 +194,8 @@ jobs:
             -Dbrowser=firefox \
             -Dheadless \
             -DreuseBrowser \
-            -DgridURL=http://${HUB_HOST}:4444/
+            -DgridURL=http://${HUB_HOST}:4444/ \
+            -Dsite.host="$(hostname -i)"
 
       - uses: actions/upload-artifact@v7
         if: failure()
