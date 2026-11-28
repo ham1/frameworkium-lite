@@ -43,6 +43,8 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- default skip.surefire.tests to the value of skipTests -->
     <skip.surefire.tests>${skipTests}</skip.surefire.tests>
+    <!-- Failsafe does not read skipTests itself, and JitPack builds with -DskipTests -->
+    <skipITs>${skipTests}</skipITs>
   </properties>
 
   <!-- Check for updates with mvn versions:display-dependency-updates -->
