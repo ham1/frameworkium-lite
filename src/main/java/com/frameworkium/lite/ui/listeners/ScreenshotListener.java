@@ -11,7 +11,6 @@ import org.testng.ITestResult;
 import org.testng.TestListenerAdapter;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.file.*;
 
 public class ScreenshotListener extends TestListenerAdapter {
@@ -57,7 +56,6 @@ public class ScreenshotListener extends TestListenerAdapter {
         Path absolutePath = screenshotPath.resolve(fileName);
         if (createScreenshotDirectory(screenshotPath)) {
             writeScreenshotToFile(driver, absolutePath);
-            logger.info("Written screenshot to {}", absolutePath);
         } else {
             logger.error("Unable to create {}", screenshotPath);
         }
@@ -73,9 +71,11 @@ public class ScreenshotListener extends TestListenerAdapter {
     }
 
     private void writeScreenshotToFile(TakesScreenshot driver, Path screenshot) {
-        try (OutputStream screenshotStream = Files.newOutputStream(screenshot)) {
+        try {
+            // Taken before the file is created, so that a failure leaves no empty file behind
             byte[] bytes = driver.getScreenshotAs(OutputType.BYTES);
-            screenshotStream.write(bytes);
+            Files.write(screenshot, bytes);
+            logger.info("Written screenshot to {}", screenshot);
         } catch (IOException e) {
             logger.error("Unable to write {}", screenshot, e);
         } catch (WebDriverException e) {
