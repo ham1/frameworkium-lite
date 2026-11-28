@@ -31,8 +31,7 @@ jobs:
     - name: Set up JDK
       uses: actions/setup-java@v6
       with:
-        distribution: 'temurin'
-        java-version-file: .java-version
+        java-version-file: .sdkmanrc
 
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4

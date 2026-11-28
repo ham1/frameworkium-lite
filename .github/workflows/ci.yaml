@@ -27,14 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check .mise.toml and .java-version agree
-        run: grep -qF "\"temurin-$(cat .java-version).0.LTS\"" .mise.toml
+      - name: Check .mise.toml and .sdkmanrc agree
+        run: |
+          version=$(sed -n 's/^java=\(.*\)-tem$/\1/p' .sdkmanrc)
+          grep -qF "\"temurin-$version.0.LTS\"" .mise.toml
 
       - name: Setup JDK
         uses: actions/setup-java@v6
         with:
-          java-version-file: .java-version
-          distribution: 'temurin'
+          java-version-file: .sdkmanrc
 
       - name: Cache Maven deps
         uses: actions/cache@v6
@@ -117,8 +118,7 @@ jobs:
       - name: Setup JDK
         uses: actions/setup-java@v6
         with:
-          java-version-file: .java-version
-          distribution: 'temurin'
+          java-version-file: .sdkmanrc
 
       - name: Cache Maven deps
         uses: actions/cache@v6
@@ -181,8 +181,7 @@ jobs:
       - name: Setup JDK
         uses: actions/setup-java@v6
         with:
-          java-version-file: .java-version
-          distribution: 'temurin'
+          java-version-file: .sdkmanrc
 
       - name: Cache Maven deps
         uses: actions/cache@v6
