@@ -5,7 +5,6 @@ customBrowserImpl:
 gridURL:
 headless:
 maximise:
-maxRetryCount:
 reuseBrowser:
 sutName:
 sutVersion:
