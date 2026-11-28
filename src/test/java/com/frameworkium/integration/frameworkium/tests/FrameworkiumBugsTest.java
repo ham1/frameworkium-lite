@@ -2,8 +2,8 @@ package com.frameworkium.integration.frameworkium.tests;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.frameworkium.integration.components.pages.DownloadsPage;
 import com.frameworkium.integration.frameworkium.pages.JQueryDemoPage;
-import com.frameworkium.integration.seleniumhq.pages.SeleniumDownloadPage;
 import com.frameworkium.lite.ui.UITestLifecycle;
 import com.frameworkium.lite.ui.tests.BaseUITest;
 
@@ -25,17 +25,17 @@ public class FrameworkiumBugsTest extends BaseUITest {
     }
 
     public void use_base_page_visibility() {
-        SeleniumDownloadPage.open().waitForContent();
+        DownloadsPage.open().waitForContent();
     }
 
     @Test(dependsOnMethods = {"use_base_page_visibility"})
     public void ensure_BaseUITest_wait_is_updated_after_browser_reset() {
         // tests bug whereby BasePage.wait wasn't updated after browser reset
-        SeleniumDownloadPage.open().waitForContent();
+        DownloadsPage.open().waitForContent();
     }
 
     public void use_various_loggers() {
         logger.info("Using BaseUITest logger");
-        SeleniumDownloadPage.open().log();
+        DownloadsPage.open().log();
     }
 }
