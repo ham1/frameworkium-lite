@@ -152,6 +152,11 @@ public class UITestLifecycle {
 
     /** @return the session ID of the remote WebDriver */
     public String getRemoteSessionId() {
-        return Objects.toString(((RemoteWebDriver) getWebDriver()).getSessionId());
+        var driver = getWebDriver();
+        // The driver in use is a decorator around the real one, possibly more than once
+        while (driver instanceof WrapsDriver decorator) {
+            driver = decorator.getWrappedDriver();
+        }
+        return Objects.toString(((RemoteWebDriver) driver).getSessionId());
     }
 }

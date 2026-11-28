@@ -7,25 +7,25 @@ import com.frameworkium.integration.interactions.pages.WelcomePage;
 import com.frameworkium.lite.ui.UITestLifecycle;
 import com.frameworkium.lite.ui.tests.BaseUITest;
 
-import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
 public class ReInitDriverTest extends BaseUITest {
 
-    private WebDriver quitDriver;
+    private String quitSessionId;
 
     @Test(retryAnalyzer = ReInitBrowserRetry.class)
     public void browser_is_re_initialised_if_test_is_restarted() {
-        var driver = UITestLifecycle.get().getWebDriver();
         // On the retry this also shows that the new browser works
         WelcomePage.open();
+        var sessionId = UITestLifecycle.get().getRemoteSessionId();
 
-        if (quitDriver == null) {
-            quitDriver = driver;
+        if (quitSessionId == null) {
+            quitSessionId = sessionId;
+            var driver = UITestLifecycle.get().getWebDriver();
             driver.quit();
             driver.getTitle(); // throws as the session has gone
         }
 
-        assertThat(driver).isNotSameAs(quitDriver);
+        assertThat(sessionId).isNotEqualTo(quitSessionId);
     }
 }
