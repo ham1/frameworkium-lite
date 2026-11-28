@@ -189,7 +189,7 @@ jobs:
         run: |
           mvn verify --batch-mode \
             -Dskip.surefire.tests=true \
-            -Dit.test=TheInternetExampleTests \
+            -Dit.test=InteractionsTest \
             -Dthreads=${THREAD_COUNT} \
             -Dbrowser=firefox \
             -Dheadless \

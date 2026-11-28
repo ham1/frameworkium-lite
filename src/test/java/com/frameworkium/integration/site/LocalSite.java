@@ -41,9 +41,9 @@ public final class LocalSite {
                     : new InetSocketAddress(0);
             var server = HttpServer.create(address, 0);
             server.createContext("/", LocalSite::serveFile);
-            var booker = new BookerStub();
+            var bookings = new BookingStub();
             List.of("/ping", "/auth", "/booking")
-                    .forEach(path -> server.createContext(path, booker));
+                    .forEach(path -> server.createContext(path, bookings));
             server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
             server.start();
             return server.getAddress().getPort();
