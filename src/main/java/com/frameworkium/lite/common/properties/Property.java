@@ -72,12 +72,16 @@ public enum Property {
 
         try (InputStream configFileStream =
                 ClassLoader.getSystemClassLoader().getResourceAsStream(configFileName)) {
+            if (configFileStream == null) {
+                throw new IllegalArgumentException(
+                        "Properties file '" + configFileName + "' not found on the classpath.");
+            }
             var properties = new Properties();
             properties.load(configFileStream);
             return properties;
         } catch (IOException e) {
             throw new IllegalArgumentException(
-                    "Properties file '" + configFileName + "' not found.", e);
+                    "Unable to read properties file '" + configFileName + "'.", e);
         }
     }
 
