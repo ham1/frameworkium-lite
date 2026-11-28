@@ -74,8 +74,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: fwium-logs
-          path: logs/
+          name: fwium-logs-${{ github.job }}
+          path: |
+            logs/
+            target/screenshots/
           retention-days: 7
 
   test-chrome-grid:
@@ -129,8 +131,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: fwium-logs
-          path: logs/
+          name: fwium-logs-${{ github.job }}
+          path: |
+            logs/
+            target/screenshots/
           retention-days: 7
 
   test-firefox-grid:
@@ -193,6 +197,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: fwium-logs
-          path: logs/
+          name: fwium-logs-${{ github.job }}
+          path: |
+            logs/
+            target/screenshots/
           retention-days: 7
