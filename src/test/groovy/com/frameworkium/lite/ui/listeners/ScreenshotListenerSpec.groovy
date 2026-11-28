@@ -2,6 +2,7 @@ package com.frameworkium.lite.ui.listeners
 
 import com.frameworkium.lite.ui.tests.BaseUITest
 import org.openqa.selenium.TakesScreenshot
+import org.openqa.selenium.WebDriverException
 import org.testng.ITestResult
 import spock.lang.Ignore
 import spock.lang.Specification
@@ -49,6 +50,17 @@ class ScreenshotListenerSpec extends Specification {
             sut.onTestSkipped(result)
         then:
             noExceptionThrown()
+            listAllTestScreenshots().count() == 0
+    }
+
+    def "a screenshot which cannot be taken leaves no file behind"() {
+        given:
+            TakesScreenshot driver = Stub {
+                getScreenshotAs(_) >> { throw new WebDriverException("browser has gone") }
+            }
+        when:
+            sut.takeScreenshotAndSaveLocally(testName, driver)
+        then:
             listAllTestScreenshots().count() == 0
     }
 
