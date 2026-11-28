@@ -34,8 +34,17 @@ public class ScreenshotListener extends TestListenerAdapter {
     }
 
     private void takeScreenshotAndSaveLocally(String testName) {
-        takeScreenshotAndSaveLocally(
-                testName, (TakesScreenshot) UITestLifecycle.get().getWebDriver());
+        // An exception escaping a TestNG listener can leave the whole run hanging
+        try {
+            var driver = (TakesScreenshot) UITestLifecycle.get().getWebDriver();
+            if (driver == null) {
+                logger.warn("No browser to take a screenshot of for {}", testName);
+                return;
+            }
+            takeScreenshotAndSaveLocally(testName, driver);
+        } catch (RuntimeException e) {
+            logger.error("Unable to take screenshot for {}", testName, e);
+        }
     }
 
     private void takeScreenshotAndSaveLocally(String testName, TakesScreenshot driver) {

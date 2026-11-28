@@ -1,6 +1,8 @@
 package com.frameworkium.lite.ui.listeners
 
+import com.frameworkium.lite.ui.tests.BaseUITest
 import org.openqa.selenium.TakesScreenshot
+import org.testng.ITestResult
 import spock.lang.Ignore
 import spock.lang.Specification
 
@@ -34,6 +36,20 @@ class ScreenshotListenerSpec extends Specification {
         then:
             1 * mockDriver.getScreenshotAs(_) >> { [1, 2, 3] as byte[] }
             listAllTestScreenshots().count() == screenshotCount + 1
+    }
+
+    def "a UI test that never got a browser does not make the listener throw"() {
+        given:
+            ITestResult result = Stub {
+                getInstance() >> Stub(BaseUITest)
+                getName() >> testName
+            }
+        when:
+            sut.onTestFailure(result)
+            sut.onTestSkipped(result)
+        then:
+            noExceptionThrown()
+            listAllTestScreenshots().count() == 0
     }
 
     def listAllTestScreenshots() {
