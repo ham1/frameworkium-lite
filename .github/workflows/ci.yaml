@@ -2,11 +2,22 @@ name: FWium-lite CI
 
 on: [push]
 
-env:
-  # Keep aligned with the selenium-java version in pom.xml.
-  SELENIUM_VERSION: '4.48'
-
 jobs:
+  # The env context is not available to services, so the image tag is passed on as a job output.
+  selenium-version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.pom.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the Selenium image tag from pom.xml
+        id: pom
+        run: |
+          tag=$(sed -n 's:.*<selenium.version>\([0-9]*\.[0-9]*\).*</selenium.version>.*:\1:p' pom.xml)
+          test -n "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   test-local:
     runs-on: ubuntu-latest
     env:
@@ -66,6 +77,7 @@ jobs:
           retention-days: 7
 
   test-chrome-grid:
+    needs: selenium-version
     runs-on: ubuntu-latest
     container:
       image: maven:3.9-eclipse-temurin-25
@@ -74,18 +86,18 @@ jobs:
       THREAD_COUNT: 2
     services:
       hub:
-        image: selenium/hub:${{ env.SELENIUM_VERSION }}
+        image: selenium/hub:${{ needs.selenium-version.outputs.tag }}
         ports:
           - 4442-4444:4442-4444
       chrome1:
-        image: selenium/node-chrome:${{ env.SELENIUM_VERSION }}
+        image: selenium/node-chrome:${{ needs.selenium-version.outputs.tag }}
         options: -v /dev/shm:/dev/shm
         env:
           SE_EVENT_BUS_PUBLISH_PORT: 4442
           SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
           SE_EVENT_BUS_HOST: hub
       chrome2:
-        image: selenium/node-chrome:${{ env.SELENIUM_VERSION }}
+        image: selenium/node-chrome:${{ needs.selenium-version.outputs.tag }}
         options: -v /dev/shm:/dev/shm
         env:
           SE_EVENT_BUS_PUBLISH_PORT: 4442
@@ -119,6 +131,7 @@ jobs:
           retention-days: 7
 
   test-firefox-grid:
+    needs: selenium-version
     runs-on: ubuntu-latest
     container:
       image: maven:3.9-eclipse-temurin-25
@@ -127,18 +140,18 @@ jobs:
       THREAD_COUNT: 2
     services:
       hub:
-        image: selenium/hub:${{ env.SELENIUM_VERSION }}
+        image: selenium/hub:${{ needs.selenium-version.outputs.tag }}
         ports:
           - 4442-4444:4442-4444
       firefox1:
-        image: selenium/node-firefox:${{ env.SELENIUM_VERSION }}
+        image: selenium/node-firefox:${{ needs.selenium-version.outputs.tag }}
         options: -v /dev/shm:/dev/shm
         env:
           SE_EVENT_BUS_PUBLISH_PORT: 4442
           SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
           SE_EVENT_BUS_HOST: hub
       firefox2:
-        image: selenium/node-firefox:${{ env.SELENIUM_VERSION }}
+        image: selenium/node-firefox:${{ needs.selenium-version.outputs.tag }}
         options: -v /dev/shm:/dev/shm
         env:
           SE_EVENT_BUS_PUBLISH_PORT: 4442

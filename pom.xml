@@ -37,6 +37,8 @@
     <threads>1</threads>
     <groups />
     <log4j2.version>2.26.1</log4j2.version>
+    <!-- CI also reads this to pick the Selenium Grid image tag -->
+    <selenium.version>4.49.0</selenium.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- default skip.surefire.tests to the value of skipTests -->
@@ -46,11 +48,10 @@
   <!-- Check for updates with mvn versions:display-dependency-updates -->
   <dependencies>
     <!-- Selenium related -->
-    <!-- Keep SELENIUM_VERSION in .github/workflows/ci.yaml aligned with this version. -->
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
-      <version>4.49.0</version>
+      <version>${selenium.version}</version>
     </dependency>
 
     <dependency>
