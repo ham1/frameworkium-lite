@@ -2,9 +2,17 @@
 
 ![CI](https://github.com/ham1/frameworkium-lite/actions/workflows/ci.yaml/badge.svg)
 
+> [!IMPORTANT]
+> **This project is no longer maintained.** 5.0.0 is the final release: there
+> will be no more fixes, dependency upgrades or security updates.
+
 A Framework for writing maintainable Selenium and REST API tests in Java.
 
-Requires Java 25.
+Requires Java 25. 4.12.0 is the last release which works with Java 21.
+
+It depends on `assertj-core` 4.0.0-M1, which is affected by
+[CVE-2026-24400](https://github.com/advisories/GHSA-rqfh-9r24-8c9r). Do not use
+its `isXmlEqualTo` assertions on XML you do not trust.
 
 To use this you will need the following in your `pom.xml`
 
