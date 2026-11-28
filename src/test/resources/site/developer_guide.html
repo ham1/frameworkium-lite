@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Developer Guide</title>
+</head>
+<body>
+<input type="text" name="as_q">
+<div id="results"></div>
+<div id="loading" style="display: none">Loading...</div>
+<script>
+  const loading = document.getElementById('loading');
+  document.querySelector('[name=as_q]').addEventListener('input', event => {
+    const link = document.createElement('a');
+    link.href = '#';
+    link.textContent = event.target.value;
+    link.addEventListener('click', () => {
+      loading.style.display = 'block';
+      setTimeout(() => {
+        document.title = 'Developer Guide: ' + link.textContent;
+        loading.style.display = 'none';
+      }, 200);
+    });
+    document.getElementById('results').replaceChildren(link);
+  });
+</script>
+</body>
+</html>

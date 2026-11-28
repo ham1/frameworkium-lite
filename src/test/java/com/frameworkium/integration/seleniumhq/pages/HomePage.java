@@ -1,6 +1,7 @@
 package com.frameworkium.integration.seleniumhq.pages;
 
 import com.frameworkium.integration.seleniumhq.components.HeaderComponent;
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.pages.BasePage;
 
@@ -13,7 +14,7 @@ public class HomePage extends BasePage<HomePage> {
     private HeaderComponent header;
 
     public static HomePage open() {
-        return new HomePage().get("https://selenium.dev/");
+        return new HomePage().get(LocalSite.url("/home.html"));
     }
 
     public HeaderComponent getHeader() {

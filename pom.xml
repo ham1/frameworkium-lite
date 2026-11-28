@@ -113,6 +113,14 @@
       <scope>test</scope>
     </dependency>
 
+    <!-- Served to the pages used by the integration tests -->
+    <dependency>
+      <groupId>org.webjars</groupId>
+      <artifactId>jquery</artifactId>
+      <version>3.7.1</version>
+      <scope>test</scope>
+    </dependency>
+
     <!-- Used in a Capture Integration Test -->
     <dependency>
       <groupId>commons-io</groupId>

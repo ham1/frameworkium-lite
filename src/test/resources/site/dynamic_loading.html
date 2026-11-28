@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dynamic Loading</title>
+</head>
+<body>
+<div id="start"><button>Start</button></div>
+<div id="finish" style="display: none"><h4>Hello World!</h4></div>
+<script>
+  document.querySelector('#start button').addEventListener('click', () => {
+    setTimeout(() => document.getElementById('finish').style.display = 'block', 1000);
+  });
+</script>
+</body>
+</html>

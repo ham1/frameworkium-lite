@@ -10,7 +10,6 @@ import com.frameworkium.lite.api.tests.BaseAPITest;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-// app resets every 10m, so could happen in the middle of this test
 @Test
 public class BookerTest extends BaseAPITest {
 

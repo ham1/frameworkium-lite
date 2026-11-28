@@ -1,5 +1,6 @@
 package com.frameworkium.integration.angularjs.pages;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.htmlelements.element.Link;
 import com.frameworkium.lite.htmlelements.element.TextInput;
 import com.frameworkium.lite.ui.ExtraExpectedConditions;
@@ -24,7 +25,7 @@ public class DeveloperGuidePage extends BasePage<DeveloperGuidePage> {
 
     public static DeveloperGuidePage open() {
         return PageFactory.newInstance(
-                DeveloperGuidePage.class, "https://docs.angularjs.org/guide");
+                DeveloperGuidePage.class, LocalSite.url("/developer_guide.html"));
     }
 
     public DeveloperGuidePage searchDeveloperGuide(String inputText) {

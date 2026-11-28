@@ -2,6 +2,7 @@ package com.frameworkium.integration.theinternet.pages;
 
 import static java.time.temporal.ChronoUnit.SECONDS;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.htmlelements.element.Link;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.pages.BasePage;
@@ -13,7 +14,7 @@ import java.time.Duration;
 
 public class WelcomePage extends BasePage<WelcomePage> {
 
-    private static final String URL = "https://the-internet.herokuapp.com";
+    private static final String URL = LocalSite.url("/");
 
     @Visible
     @FindBy(linkText = "Checkboxes")

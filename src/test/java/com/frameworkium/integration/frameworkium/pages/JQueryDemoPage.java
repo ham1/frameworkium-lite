@@ -1,5 +1,6 @@
 package com.frameworkium.integration.frameworkium.pages;
 
+import com.frameworkium.integration.site.LocalSite;
 import com.frameworkium.lite.ui.ExtraExpectedConditions;
 import com.frameworkium.lite.ui.annotations.Visible;
 import com.frameworkium.lite.ui.pages.BasePage;
@@ -15,7 +16,7 @@ public class JQueryDemoPage extends BasePage<JQueryDemoPage> {
     private WebElement heading;
 
     public static JQueryDemoPage open() {
-        return PageFactory.newInstance(JQueryDemoPage.class, "https://jqueryui.com/demos/");
+        return PageFactory.newInstance(JQueryDemoPage.class, LocalSite.url("/jquery_demos.html"));
     }
 
     public JQueryDemoPage waitForJQuery() {
