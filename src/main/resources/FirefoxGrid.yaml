@@ -5,7 +5,6 @@ customBrowserImpl:
 gridURL: http://hub:4444/
 headless: true
 maximise:
-maxRetryCount: 1
 reuseBrowser: true
 sutName:
 sutVersion:
