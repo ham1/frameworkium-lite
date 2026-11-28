@@ -6,7 +6,9 @@ import static com.frameworkium.lite.common.properties.Property.REMOTE_OTEL_TRACI
 import com.frameworkium.lite.common.properties.Property;
 import com.frameworkium.lite.ui.driver.AbstractDriver;
 
+import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.*;
+import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
@@ -33,8 +35,9 @@ public class GridImpl extends AbstractDriver {
     @Override
     public Capabilities getCapabilities() {
         var mutableCapabilities = new MutableCapabilities(capabilities);
-        if (BROWSER_VERSION.isSpecified()) {
-            mutableCapabilities.setCapability("version", BROWSER_VERSION.getValue());
+        var browserVersion = BROWSER_VERSION.getValue();
+        if (StringUtils.isNotEmpty(browserVersion)) {
+            mutableCapabilities.setCapability(CapabilityType.BROWSER_VERSION, browserVersion);
         }
         return mutableCapabilities;
     }
