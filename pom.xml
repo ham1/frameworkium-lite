@@ -38,7 +38,7 @@
     <groups />
     <log4j2.version>2.26.1</log4j2.version>
     <!-- CI also reads this to pick the Selenium Grid image tag -->
-    <selenium.version>4.49.0</selenium.version>
+    <selenium.version>4.54.0</selenium.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- default skip.surefire.tests to the value of skipTests -->
