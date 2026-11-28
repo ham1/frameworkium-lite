@@ -6,6 +6,7 @@ jobs:
   # The env context is not available to services, so the image tag is passed on as a job output.
   selenium-version:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       tag: ${{ steps.pom.outputs.tag }}
     steps:
@@ -20,6 +21,7 @@ jobs:
 
   test-local:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       THREAD_COUNT: 2
     steps:
@@ -79,6 +81,7 @@ jobs:
   test-chrome-grid:
     needs: selenium-version
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
       image: maven:3.9-eclipse-temurin-25
     env:
@@ -133,6 +136,7 @@ jobs:
   test-firefox-grid:
     needs: selenium-version
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
       image: maven:3.9-eclipse-temurin-25
     env:
